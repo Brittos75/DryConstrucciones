@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRY Construcciones | Expertos en Drywall y Steel Framing</title>
+    
+    <!-- Fuente Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary-orange: #FF6600;
+            --secondary-black: #121212;
+            --dark-gray: #1E1E1E;
+            --light-gray: #F4F4F4;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--secondary-black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- SCROLLBAR PERSONALIZADA --- */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--secondary-black); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-orange); border-radius: 5px; }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 102, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary-orange); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ccc;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--primary-orange); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-orange);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 0 20px;
+        }
+
+        /* --- LOGO EN HERO --- */
+        .hero-logo {
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-logo img {
+            max-width: 250px;
+            height: auto;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+        }
+
+
+        .hero h1 {
+            font-size: 4.5rem;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #ddd;
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background-color: var(--primary-orange);
+            color: var(--white);
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1rem;
+            border: 2px solid var(--primary-orange);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-orange);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 102, 0, 0.3);
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: var(--primary-orange);
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-orange);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- NOSOTROS (Texto editable) --- */
+        #nosotros {
+            background-color: var(--secondary-black);
+        }
+
+        .text-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--dark-gray);
+            padding: 50px;
+            border-radius: 20px;
+            border-left: 4px solid var(--primary-orange);
+        }
+
+        .text-container p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .text-container p:last-child {
+            margin-bottom: 0;
+        }
+
+        .placeholder-text {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* --- SERVICIOS --- */
+        #servicios {
+            background-color: var(--secondary-black);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--dark-gray);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-orange);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary-orange);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .Trabajos-card p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        /* --- GALERÍA DE FOTOS --- */
+        #Trabajos {
+            background-color: var(--secondary-black);
+        }
+
+        .Trabajos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .Trabajos-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 4 / 3;
+            background: var(--dark-gray);
+        }
+
+        .Trabajos-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .Trabajos-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- CONTACTO --- */
+        #contacto {
+            background-color: #0a0a0a;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .contact-box {
+            background: var(--dark-gray);
+            padding: 50px;
+            border-radius: 20px;
+            display: inline-block;
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid var(--primary-orange);
+        }
+
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-orange);
+        }
+
+        .contact-info {
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        .contact-item i {
+            color: var(--primary-orange);
+            font-size: 1.5rem;
+            width: 30px;
+        }
+
+        .contact-item span {
+            color: var(--white);
+        }
+
+        .contact-item a {
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .contact-item a:hover {
+            color: var(--primary-orange);
+        }
+
+        footer {
+            background-color: #050505;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .section-title h2 { font-size: 2rem; }
+            .Trabajos-grid { grid-template-columns: 1fr; }
+            .hero-logo img { max-width: 180px; }
+            .contact-item { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="logo">DRY <span>Construcciones</span></div>
+        <div class="nav-links">
+            <a href="#hero">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#trabajos">Trabajos</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero">
+        <!-- LOGO - Aquí puedes colocar tu logo -->
+        <div class="hero-logo">
+            <div class="hero-logo-placeholder">
+                <img src="logo.PNG" alt="LOGO">
+            </div>
+        </div>
+
+        <h1>Innovación, Calidad<br>y Precisión</h1>
+        <p>Especialistas en construcción en seco, drywall y framing.<br>Tu proyecto en manos expertas.</p>
+        <a href="#contacto" class="btn">Contáctanos</a>
+    </header>
+
+    <!-- Nosotros -->
+    <section id="nosotros">
+        <div class="section-title">
+            <h2>¿Quiénes Somos?</h2>
+            <span></span>
+        </div>
+        <div class="text-container">
+            <!-- PÁRRAFO 1 -->
+            <p class="placeholder-text">
+                En DRY Construction transformamos ideas en espacios modernos, funcionales y duraderos. Especialistas en drywall, steel framing y construcciones en seco con terminaciones de máxima calidad.
+            </p>
+            
+            <!-- PÁRRAFO 2 -->
+            <p class="placeholder-text">
+                Contamos con un equipo capacitado y comprometido en cada detalle, brindando soluciones rápidas, eficientes e innovadoras para remodelaciones, reparaciones y obras completas.
+            </p>
+            
+            <!-- PÁRRAFO 3 -->
+            <p class="placeholder-text">
+                Construimos confianza a través de responsabilidad, precisión y diseños que marcan la diferencia. Tu proyecto merece un trabajo profesional.
+            </p>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <div class="section-title">
+            <h2>Nuestros Servicios</h2>
+            <span></span>
+        </div>
+        
+        <div class="grid-container">
+            <div class="service-card">
+                <i class="fas fa-layer-group"></i>
+                <h3>Drywall</h3>
+                <p>Instalación y terminado de paneles de yeso para paredes y techos interiores.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-building"></i>
+                <h3>Steel Framing</h3>
+                <p>Estructuras metálicas ligera de acero para construcción en seco.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-vector-square"></i>
+                <h3>Construcciones en Seco</h3>
+                <p>Metodología moderna, limpia y rápida para tus proyectos.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-warehouse"></i>
+                <h3>Cielorrasos</h3>
+                <p>Diseño e instalación de falsos techos profesionales.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-gem"></i>
+                <h3>Revestimientos</h3>
+                <p>Acabados decorativos y protectores para interiores y exteriores.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-wrench"></i>
+                <h3>Mantenimiento</h3>
+                <p>Servicios de mantenimiento y reparación.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-renren"></i>
+                <h3>Reformas Integrales</h3>
+                <p>Soluciones personalizadas para cada necesidad específica.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Fotos -->
+    <section id="trabajos">
+        <div class="section-title">
+            <h2>Trabajos</h2>
+            <span></span>
+        </div>
+        
+        <div class="Trabajos-grid">
+            <!-- Foto 1 -->
+            <div class="Trabajos-item">
+                <img src="deck.jpg" alt="Proyecto DRY Construcciones 1">
+            </div>
+            
+            <!-- Foto 2 -->
+            <div class="Trabajos-item">
+                <img src="fotococina.jpg" alt="Proyecto DRY Construcciones 2">
+            </div>
+            
+            <!-- Foto 3 -->
+            <div class="Trabajos-item">
+                <img src="sotano.jpg" alt="Proyecto DRY Construcciones 3">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <div class="contact-box">
+            <h2 class="contact-title">Contáctanos</h2>
+            
+            <div class="contact-info">
+                <!-- Teléfono -->
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>099 845 890</span>
+                </div>
+                
+                <!-- Correo Electrónico -->
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:dryconstruccionesuy@gmail.com">dryconstruccionesuy@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
